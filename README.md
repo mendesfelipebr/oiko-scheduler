@@ -154,6 +154,14 @@ npx playwright install --with-deps chromium   # usa sudo para instalar libnss3 e
 
 A demo aceita parâmetros na URL, usados pelos testes e2e: `?view=week&date=2026-12-20&theme=dark&width=40&sidebar=0&form=external&fail=1&open=create`.
 
+### Publicar uma versão
+
+```bash
+npm version patch            # ou minor/major: atualiza package.json e cria a tag git
+# mova as entradas de "Não publicado" do CHANGELOG para a nova versão
+npm publish                  # roda check + build antes (prepublishOnly)
+```
+
 ## Licença
 
 MIT

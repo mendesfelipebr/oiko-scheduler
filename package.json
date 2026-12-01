@@ -1,6 +1,6 @@
 {
   "name": "oiko-scheduler",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Componente de agenda (scheduler) para React: mês, semana, quinzena e lista. Responsivo, com i18n e independente de backend.",
   "license": "MIT",
   "type": "module",
@@ -9,7 +9,12 @@
     "calendar",
     "scheduler",
     "agenda",
-    "events"
+    "events",
+    "react-calendar",
+    "event-calendar",
+    "mobile-first",
+    "timezone",
+    "pt-br"
   ],
   "sideEffects": [
     "**/*.css"
@@ -31,7 +36,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/fix-dts-imports.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -41,7 +46,8 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:run",
-    "pack:check": "npm run build && npm pack --dry-run"
+    "pack:check": "npm run build && npm pack --dry-run",
+    "prepublishOnly": "npm run check && npm run build"
   },
   "peerDependencies": {
     "react": ">=18",

@@ -4,6 +4,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+## [0.1.0] - 2026-12-01
+
+Primeira versão.
+
 ### Adicionado
 
 - Estrutura inicial do projeto (Vite em modo biblioteca, TypeScript, ESLint, Prettier, Vitest).

@@ -1,11 +1,13 @@
 /*
  * Variáveis de tema do oiko-scheduler.
- * Para personalizar, sobrescreva em qualquer seletor que contenha o calendário:
+ * Os padrões usam :where() (especificidade zero): qualquer seletor da aplicação vence.
+ * Para personalizar, declare as variáveis no próprio elemento do calendário:
  *
- *   .minha-agenda { --oiko-color-primary: #7c3aed; }
+ *   <ScheduleCalendar className="minha-agenda" />  →  .minha-agenda { --oiko-color-primary: #7c3aed; }
+ *   ou, num elemento que o envolve:               →  .wrapper .oiko-scheduler { ... }
  */
 
-.oiko-scheduler {
+:where(.oiko-scheduler) {
   /* Cores */
   --oiko-color-primary: #2563eb;
   --oiko-color-on-primary: #ffffff;
@@ -51,7 +53,7 @@
   --oiko-transition: 150ms ease;
 }
 
-.oiko-scheduler[data-theme="dark"] {
+:where(.oiko-scheduler[data-theme="dark"]) {
   --oiko-color-primary: #60a5fa;
   --oiko-color-on-primary: #0b1220;
   --oiko-color-bg: #0b1220;
@@ -70,7 +72,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .oiko-scheduler[data-theme="auto"] {
+  :where(.oiko-scheduler[data-theme="auto"]) {
     --oiko-color-primary: #60a5fa;
     --oiko-color-on-primary: #0b1220;
     --oiko-color-bg: #0b1220;
@@ -90,7 +92,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .oiko-scheduler {
+  :where(.oiko-scheduler) {
     --oiko-transition: 0ms;
   }
 }

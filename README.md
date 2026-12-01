@@ -131,9 +131,10 @@ O layout segue a largura do **container** em que a agenda está (via `ResizeObse
 
 ## Tema
 
-Todas as cores, tamanhos e espaçamentos são CSS variables `--oiko-*` (veja `src/styles/variables.css`). Sobrescreva em qualquer seletor que contenha a agenda:
+Todas as cores, tamanhos e espaçamentos são CSS variables `--oiko-*` (veja `src/styles/variables.css`). Os valores padrão têm especificidade zero, então basta declará-las no elemento da agenda, via `className`, ou num seletor que chegue até ele (`.wrapper .oiko-scheduler`):
 
 ```css
+/* <ScheduleCalendar className="minha-agenda" … /> */
 .minha-agenda {
   --oiko-color-primary: #7c3aed;
   --oiko-slot-height: 3rem;

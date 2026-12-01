@@ -10,6 +10,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 - `ScheduleEvent.className`: classe CSS extra no elemento do evento, em todas as visualizações (ex.: marcar eventos cancelados).
 
+### Corrigido
+
+- Tema: os valores padrão das variáveis `--oiko-*` agora usam `:where()` (especificidade zero). Uma `className` da aplicação com as variáveis sempre vence, independentemente da ordem de importação do CSS.
+
 ## [0.1.0] - 2026-12-01
 
 Primeira versão.

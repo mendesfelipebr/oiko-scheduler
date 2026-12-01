@@ -5,3 +5,4 @@ export { ScheduleCalendar } from "./components/ScheduleCalendar";
 export { enUS, ptBR, resolveMessages } from "./i18n";
 
 export type * from "./types";
+export type { InvalidEventReason } from "./core/events/validate";

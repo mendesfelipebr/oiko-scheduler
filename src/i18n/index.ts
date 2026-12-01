@@ -3,6 +3,8 @@ import { enUS } from "./messages/en-US";
 import { ptBR } from "./messages/pt-BR";
 
 export { enUS, ptBR };
+export * from "./format";
+export { getLocaleWeekStart } from "./locale";
 
 const builtin: Record<string, ScheduleMessages> = {
   "pt-BR": ptBR,

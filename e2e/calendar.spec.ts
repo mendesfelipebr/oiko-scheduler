@@ -111,15 +111,24 @@ test.describe("layout compacto", () => {
     ).toBeVisible();
   });
 
-  test("semana rola na horizontal", async ({ page }) => {
-    await page.goto("/?theme=light&sidebar=0&view=week&date=2026-12-20");
-    const scroller = page.locator(".oiko-timegrid__scroller");
-    const { scrollWidth, clientWidth } = await scroller.evaluate((el) => ({
-      scrollWidth: el.scrollWidth,
-      clientWidth: el.clientWidth,
-    }));
-    expect(scrollWidth).toBeGreaterThan(clientWidth * 2);
-  });
+  for (const [view, cards] of [
+    ["week", 7],
+    ["fortnight", 14],
+  ] as const) {
+    test(`${view}: cartões de dia, sem rolagem horizontal`, async ({ page }) => {
+      await page.goto(`/?theme=light&sidebar=0&view=${view}&date=2026-12-20`);
+      await expect(page.locator(".oiko-daycards__day")).toHaveCount(cards);
+      await expect(page.locator(".oiko-timegrid")).toHaveCount(0);
+
+      const domingo = page.getByRole("listitem", { name: "domingo, 20 de dezembro" });
+      await expect(domingo.getByRole("button", { name: /^Culto da noite/ })).toBeVisible();
+
+      const overflow = await page
+        .locator(".oiko-scheduler")
+        .evaluate((el) => el.scrollWidth - el.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
 
   test("a página não rola na horizontal", async ({ page }) => {
     await page.goto("/?theme=light&sidebar=0");

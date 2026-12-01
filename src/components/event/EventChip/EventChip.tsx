@@ -69,6 +69,12 @@ export function EventChip({
           <span className="oiko-event__title">
             {!event.allDay && isStart && <span className="oiko-event__time">{startTime}</span>}
             {source.title}
+            {/* Evento com horário que veio do dia anterior: mostra até quando vai. */}
+            {!event.allDay && !isStart && isEnd && (
+              <span className="oiko-event__time oiko-event__time--end">
+                → {formatTime(event.endMs, locale, timeZone, hourCycle)}
+              </span>
+            )}
           </span>
         );
         break;

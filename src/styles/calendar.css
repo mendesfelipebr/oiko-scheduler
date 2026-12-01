@@ -328,6 +328,11 @@
   background: var(--oiko-event-color);
 }
 
+.oiko-event--bar .oiko-event__time.oiko-event__time--end {
+  margin-right: 0;
+  margin-left: var(--oiko-space-1);
+}
+
 .oiko-event--bar .oiko-event__time {
   margin-right: var(--oiko-space-1);
   color: inherit;
@@ -822,6 +827,125 @@ button.oiko-daygrid__day-number:hover {
   height: 10px;
   background: var(--oiko-color-danger);
   border-radius: 50%;
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * Cartões de dia (semana e quinzena no layout compacto)
+ * ───────────────────────────────────────────────────────────── */
+
+.oiko-daycards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--oiko-day-card-min-width, 9.5rem), 1fr));
+  gap: var(--oiko-space-2);
+  padding: var(--oiko-space-2);
+}
+
+.oiko-daycards__day {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 4.5rem;
+  padding: var(--oiko-space-1) var(--oiko-space-1) var(--oiko-space-2);
+  background: var(--oiko-color-bg);
+  border: 1px solid var(--oiko-color-border);
+  border-radius: var(--oiko-radius-md);
+}
+
+.oiko-daycards__day--today {
+  background: var(--oiko-color-today-bg);
+  border-color: var(--oiko-color-primary);
+}
+
+.oiko-daycards__day--empty {
+  min-height: 0;
+}
+
+.oiko-daycards__day--past .oiko-daycards__header {
+  opacity: 0.6;
+}
+
+.oiko-daycards__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.oiko-daycards__date {
+  display: inline-flex;
+  gap: var(--oiko-space-1);
+  align-items: baseline;
+  min-width: 0;
+  padding: var(--oiko-space-1);
+  background: transparent;
+  border: 0;
+  border-radius: var(--oiko-radius-sm);
+}
+
+.oiko-daycards__weekday {
+  font-size: var(--oiko-font-size-xs);
+  font-weight: var(--oiko-font-weight-medium);
+  color: var(--oiko-color-text-muted);
+  text-transform: capitalize;
+}
+
+.oiko-daycards__number {
+  font-size: var(--oiko-font-size-lg);
+  font-weight: var(--oiko-font-weight-bold);
+  line-height: 1;
+}
+
+.oiko-daycards__day--today .oiko-daycards__number {
+  color: var(--oiko-color-primary);
+}
+
+.oiko-daycards__month {
+  font-size: var(--oiko-font-size-xs);
+  color: var(--oiko-color-text-muted);
+}
+
+.oiko-daycards__events {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Nos cartões o título pode quebrar em até 2 linhas: leitura rápida sem cortar. */
+.oiko-daycards .oiko-event {
+  width: 100%;
+  margin: 0;
+  padding: 2px var(--oiko-space-1);
+  font-size: var(--oiko-font-size-xs);
+}
+
+.oiko-daycards .oiko-event--item {
+  align-items: flex-start;
+}
+
+.oiko-daycards .oiko-event--item .oiko-event__dot {
+  margin-top: 0.3em;
+}
+
+.oiko-daycards .oiko-event__title {
+  display: -webkit-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.oiko-daycards .oiko-event--bar {
+  border-radius: var(--oiko-radius-sm);
+}
+
+.oiko-daycards__empty {
+  margin: 0;
+  padding: 0 var(--oiko-space-1);
+  font-size: var(--oiko-font-size-xs);
+  color: var(--oiko-color-text-muted);
 }
 
 /* ─────────────────────────────────────────────────────────────

@@ -12,7 +12,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Núcleo `core/` sem React: datas de calendário, fusos (`@date-fns/tz`), períodos e navegação por visualização, validação e normalização de eventos, segmentos de eventos de vários dias, sobreposição na grade de horários e ordenação.
 - `ScheduleCalendar` com as visualizações mês, semana, quinzena e lista; `view` e `date` controlados ou não; controle por `ref`.
 - "+N mais" no mês com popover dos eventos do dia.
-- Layout compacto pela largura do container: mês com pontos e painel do dia, semana e quinzena com rolagem horizontal, formulário como painel inferior.
+- Layout compacto pela largura do container: mês com pontos e painel do dia, semana e quinzena em cartões de dia (sem rolagem horizontal), formulário como painel inferior.
 - Formulário embutido (criar, editar, excluir, somente leitura) com suporte a callbacks `async` e exibição de erro; modo `eventForm="external"`.
 - `onRangeChange`, `loading`, `onInvalidEvent`, `renderEvent`, `hiddenDays`, `slotMinTime`/`slotMaxTime`/`slotDuration`/`scrollTime`, temas claro/escuro/automático.
 - Aplicação de demonstração com cenário "igreja", API simulada (atraso e falha), modo externo e largura ajustável.

@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, type ReactElement } from "react";
 import type { ScheduleCalendarHandle, ScheduleEvent, ScheduleView } from "../../types";
 import { ScheduleCalendar } from "./ScheduleCalendar";
 
@@ -567,5 +567,88 @@ describe("ScheduleCalendar — ref e layout", () => {
     });
     expect(root).toHaveAttribute("data-layout", "regular");
     vi.unstubAllGlobals();
+  });
+});
+
+describe("ScheduleCalendar — semana e quinzena no celular", () => {
+  function renderCompact(ui: ReactElement) {
+    const observers: ResizeObserverCallback[] = [];
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(cb: ResizeObserverCallback) {
+          observers.push(cb);
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const result = render(ui);
+    act(() => {
+      for (const cb of observers) {
+        cb([{ contentRect: { width: 390 } } as ResizeObserverEntry], {} as ResizeObserver);
+      }
+    });
+    return result;
+  }
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("semana: um cartão por dia com horários, sem grade de horários", async () => {
+    const user = userEvent.setup();
+    const onEventCreateRequest = vi.fn();
+    const vigilia = {
+      id: "v",
+      title: "Vigília",
+      start: "2026-12-18T22:00:00-03:00",
+      end: "2026-12-19T02:00:00-03:00",
+    };
+    const { container } = renderCompact(
+      <ScheduleCalendar
+        events={[...events, vigilia]}
+        {...base}
+        defaultView="week"
+        defaultDate="2026-12-18"
+        editable
+        eventForm="external"
+        onEventCreateRequest={onEventCreateRequest}
+      />,
+    );
+
+    expect(container.querySelector(".oiko-timegrid")).toBeNull();
+    expect(container.querySelectorAll(".oiko-daycards__day")).toHaveLength(7);
+
+    const sexta = screen.getByRole("listitem", { name: "sexta-feira, 18 de dezembro" });
+    expect(within(sexta).getByRole("button", { name: /^Vigília/ })).toHaveTextContent(
+      "22:00Vigília",
+    );
+    const sabado = screen.getByRole("listitem", { name: "sábado, 19 de dezembro" });
+    expect(within(sabado).getByRole("button", { name: /^Vigília/ })).toHaveTextContent(
+      "Vigília→ 02:00",
+    );
+    const terca = screen.getByRole("listitem", { name: "terça-feira, 15 de dezembro" });
+    expect(within(terca).getByText("Nenhum evento")).toBeInTheDocument();
+
+    await user.click(
+      within(sexta).getByRole("button", {
+        name: "Adicionar evento: sexta-feira, 18 de dezembro",
+      }),
+    );
+    expect(onEventCreateRequest).toHaveBeenCalledWith({
+      title: "",
+      start: "2026-12-18T08:00:00-03:00",
+      end: "2026-12-18T09:00:00-03:00",
+    });
+  });
+
+  it("quinzena: 14 cartões com os horários", () => {
+    const { container } = renderCompact(
+      <ScheduleCalendar events={events} {...base} defaultView="fortnight" />,
+    );
+    expect(container.querySelectorAll(".oiko-daycards__day")).toHaveLength(14);
+    const domingo = screen.getByRole("listitem", { name: "domingo, 6 de dezembro" });
+    expect(within(domingo).getByRole("button", { name: /^Culto de domingo/ })).toHaveTextContent(
+      "19:00",
+    );
   });
 });

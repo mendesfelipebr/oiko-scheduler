@@ -45,29 +45,7 @@
   font-size: var(--oiko-font-size-lg);
 }
 
-/* Quinzena: rolagem horizontal */
-.oiko-view--scroll-x {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-}
-
-.oiko-view--scroll-x .oiko-daygrid {
-  min-width: calc(var(--oiko-cols) * 6.5rem);
-}
-
-/* Semana: rolagem horizontal com cerca de 3 dias visíveis */
-.oiko-timegrid--compact .oiko-timegrid__scroller {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-}
-
-.oiko-timegrid--compact .oiko-timegrid__head,
-.oiko-timegrid--compact .oiko-timegrid__allday,
-.oiko-timegrid--compact .oiko-timegrid__body {
-  width: calc(
-    var(--oiko-time-gutter-width) + (100% - var(--oiko-time-gutter-width)) * var(--oiko-cols) / 3
-  );
-}
+/* Semana e quinzena usam cartões de dia (DayCards): nenhuma rolagem horizontal. */
 
 /* Formulário: uma coluna */
 .oiko-scheduler[data-layout="compact"] .oiko-form__body {

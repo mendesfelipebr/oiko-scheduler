@@ -116,8 +116,8 @@ O layout segue a largura do **container** em que a agenda está (via `ResizeObse
 | View     | Regular                                               | Compacto                                                    |
 | -------- | ----------------------------------------------------- | ----------------------------------------------------------- |
 | Mês      | Grade com até `maxEventsPerDay` eventos e "+N mais"   | Pontos coloridos + painel com os eventos do dia selecionado |
-| Semana   | Grade de horários com eventos simultâneos lado a lado | Rolagem horizontal, ~3 dias visíveis                        |
-| Quinzena | 2 × 7 dias com todos os eventos de cada dia           | Rolagem horizontal                                          |
+| Semana   | Grade de horários com eventos simultâneos lado a lado | Cartões de dia com os horários                              |
+| Quinzena | 2 × 7 dias com todos os eventos de cada dia           | Cartões de dia (14)                                         |
 | Lista    | Agrupada por dia                                      | Largura total                                               |
 
 ## Tema

@@ -40,7 +40,8 @@ Todas são genéricas. Nada específico de igreja entra no núcleo, e ainda assi
 6. **`editable` por evento**: um culto fixo ou um evento vindo de outra fonte pode ser somente leitura, mesmo com a agenda editável.
 7. **`weekStartsOn` derivado do locale**: em pt-BR a semana começa no **domingo**, que é o dia central da agenda de uma igreja.
 8. **`slotMinTime` / `slotMaxTime` / `scrollTime`**: limitar a grade semanal (por exemplo, 06:00–23:00) e abrir já rolada em 08:00.
-9. **Responsividade pelo container, não pela janela**: no Church Services, a agenda fica ao lado de um menu lateral, então o que importa é a largura disponível para o componente. Usamos `ResizeObserver` + `compactBreakpoint` (padrão 640px).
+9. **Mobile first**: boa parte do uso é pelo celular. No layout compacto não há rolagem horizontal: cada visualização deve permitir entender o que vai acontecer num olhar rápido (dia, horário e título visíveis). Mês: pontos + painel do dia; semana e quinzena: cartões de dia; lista: largura total.
+10. **Responsividade pelo container, não pela janela**: no Church Services, a agenda fica ao lado de um menu lateral, então o que importa é a largura disponível para o componente. Usamos `ResizeObserver` + `compactBreakpoint` (padrão 640px).
 
 ---
 
@@ -49,8 +50,8 @@ Todas são genéricas. Nada específico de igreja entra no núcleo, e ainda assi
 | View        | Período                                            | Layout regular                                                                             | Layout compact                                                              |
 | ----------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
 | `month`     | Semanas completas que contêm o mês (5 ou 6 linhas) | Grade 7 colunas, até `maxEventsPerDay` eventos por célula e "+N mais"                      | Grade com pontos coloridos; painel com os eventos do dia selecionado abaixo |
-| `week`      | 7 dias a partir de `weekStartsOn`                  | Grade de horários + faixa "dia inteiro" no topo; eventos simultâneos lado a lado           | Rolagem horizontal, ~3 dias visíveis                                        |
-| `fortnight` | 14 dias a partir do início da semana da data       | **2 linhas × 7 dias com lista de eventos por dia** (como no mockup), sem grade de horários | Rolagem horizontal                                                          |
+| `week`      | 7 dias a partir de `weekStartsOn`                  | Grade de horários + faixa "dia inteiro" no topo; eventos simultâneos lado a lado           | Cartões de dia (2 colunas no celular) com horário e título de cada evento   |
+| `fortnight` | 14 dias a partir do início da semana da data       | **2 linhas × 7 dias com lista de eventos por dia** (como no mockup), sem grade de horários | Cartões de dia, como na semana (14 cartões)                                 |
 | `list`      | `listRange` (padrão: mês)                          | Agrupado por dia, ordenado por início                                                      | Largura total                                                               |
 
 Observação: mês e quinzena compartilham o mesmo componente de grade de dias (`DayGrid`). Só a semana usa a grade de horários (`TimeGrid`).

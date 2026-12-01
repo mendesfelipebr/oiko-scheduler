@@ -37,7 +37,7 @@ interface PlacedEvent {
 
 export function TimeGrid({ days, events, label }: TimeGridProps) {
   const ctx = useSchedule();
-  const { locale, timeZone, hourCycle, messages, today, now, layout } = ctx;
+  const { locale, timeZone, hourCycle, messages, today, now } = ctx;
   const { slotMinTime, slotMaxTime, slotDuration, scrollTime } = ctx;
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -124,7 +124,7 @@ export function TimeGrid({ days, events, label }: TimeGridProps) {
 
   return (
     <div
-      className={layout === "compact" ? "oiko-timegrid oiko-timegrid--compact" : "oiko-timegrid"}
+      className="oiko-timegrid"
       style={style}
       role="grid"
       aria-label={label}

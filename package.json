@@ -1,6 +1,6 @@
 {
   "name": "oiko-scheduler",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Componente de agenda (scheduler) para React: mês, semana, quinzena e lista. Responsivo, com i18n e independente de backend.",
   "license": "MIT",
   "type": "module",

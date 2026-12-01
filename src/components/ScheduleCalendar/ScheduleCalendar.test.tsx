@@ -171,6 +171,22 @@ describe("ScheduleCalendar — mês", () => {
     expect(screen.getByRole("button", { name: /^Culto de domingo/ })).toBeInTheDocument();
   });
 
+  it("aplica a className do evento em todas as visualizações", async () => {
+    const user = userEvent.setup();
+    const cancelled = { ...events[1]!, className: "is-cancelled foo" };
+    render(<ScheduleCalendar events={[cancelled]} {...base} />);
+
+    for (const view of ["Mês", "Semana", "Quinzena", "Lista"]) {
+      await user.click(screen.getByRole("button", { name: view }));
+      // A semana de 02/12 contém o ensaio do dia 03.
+      expect(screen.getByRole("button", { name: /^Ensaio do louvor/ })).toHaveClass(
+        "oiko-event",
+        "is-cancelled",
+        "foo",
+      );
+    }
+  });
+
   it("usa o locale informado", () => {
     render(<ScheduleCalendar events={[]} {...base} locale="en-US" />);
     expect(screen.getByRole("heading", { name: "December 2026" })).toBeInTheDocument();

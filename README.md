@@ -46,8 +46,17 @@ interface ScheduleEvent<TMeta = unknown> {
   allDay?: boolean;
   color?: string; // sobrescreve a cor da categoria
   categoryId?: string;
+  className?: string; // classe CSS extra no elemento do evento
   editable?: boolean; // sobrescreve `editable` da agenda
   meta?: TMeta; // seus dados; a biblioteca só os devolve nos callbacks
+}
+```
+
+`className` permite marcar estados da aplicação em todas as visualizações:
+
+```css
+.minha-agenda .is-cancelled .oiko-event__title {
+  text-decoration: line-through;
 }
 ```
 

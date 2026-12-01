@@ -4,6 +4,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não publicado]
 
+## [0.2.0] - 2026-12-01
+
+### Adicionado
+
+- `ScheduleEvent.className`: classe CSS extra no elemento do evento, em todas as visualizações (ex.: marcar eventos cancelados).
+
 ## [0.1.0] - 2026-12-01
 
 Primeira versão.

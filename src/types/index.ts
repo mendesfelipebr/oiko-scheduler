@@ -62,6 +62,11 @@ export interface ScheduleEvent<TMeta = unknown> {
 
   color?: string;
   categoryId?: string;
+  /**
+   * Classe CSS extra no elemento do evento, para estados da aplicação
+   * (ex.: "is-cancelled"). Aplicada em todas as visualizações.
+   */
+  className?: string;
 
   /** Sobrescreve `editable` do calendário para este evento. */
   editable?: boolean;

@@ -120,6 +120,7 @@ export function EventChip({
         !isStart && "oiko-event--continues-before",
         !isEnd && "oiko-event--continues-after",
         !ctx.isEventEditable(event) && "oiko-event--readonly",
+        typeof source.className === "string" && source.className,
       )}
       style={{ ...style, ["--oiko-event-color" as string]: event.color }}
       title={label}

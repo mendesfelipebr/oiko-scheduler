@@ -39,15 +39,13 @@
   outline-offset: 2px;
 }
 
-.oiko-scheduler button,
-.oiko-scheduler input,
-.oiko-scheduler select,
-.oiko-scheduler textarea {
+/* :where() zera a especificidade: qualquer classe do componente sobrescreve o reset. */
+.oiko-scheduler :where(button, input, select, textarea) {
   font: inherit;
   color: inherit;
 }
 
-.oiko-scheduler button {
+.oiko-scheduler :where(button) {
   cursor: pointer;
 }
 
@@ -376,6 +374,16 @@
   background: color-mix(in srgb, var(--oiko-event-color) 18%, var(--oiko-color-bg));
   border-left: 3px solid var(--oiko-event-color);
   box-shadow: 0 0 0 1px var(--oiko-color-bg);
+}
+
+.oiko-event--block .oiko-event__title {
+  flex: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 .oiko-event--block.oiko-event--continues-before {
@@ -1030,12 +1038,6 @@ button.oiko-daygrid__day-number:hover {
   background: transparent;
   border: 1px solid var(--oiko-color-border);
   border-radius: var(--oiko-radius-sm);
-}
-
-.oiko-form__swatch {
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
 }
 
 .oiko-form__error {

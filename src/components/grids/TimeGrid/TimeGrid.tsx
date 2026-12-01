@@ -94,7 +94,8 @@ export function TimeGrid({ days, events, label }: TimeGridProps) {
     if (!body) return;
     const ratio = (scrollTime - slotMinTime) / total;
     const content = body.querySelector<HTMLElement>(".oiko-timegrid__columns");
-    body.scrollTop = Math.max(0, ratio * (content?.offsetHeight ?? 0));
+    // Um pouco antes do horário, para o rótulo da hora não ficar cortado.
+    body.scrollTop = Math.max(0, ratio * (content?.offsetHeight ?? 0) - 12);
   }, [scrollTime, slotMinTime, total, first]);
 
   const pct = (minutes: number) => `${((minutes - slotMinTime) / total) * 100}%`;

@@ -68,6 +68,7 @@ oiko-scheduler/
 ├── src/
 │   ├── core/                     # TypeScript puro, sem React — 100% testável
 │   │   ├── dates/
+│   │   │   ├── calendar.ts       # aritmética de DateString (somar dias/meses, início da semana)
 │   │   │   ├── timezone.ts       # conversões para o timeZone da agenda
 │   │   │   ├── parse.ts          # DateString / DateTimeString → instantes
 │   │   │   ├── ranges.ts         # período de cada view, navegação prev/next
@@ -77,17 +78,21 @@ oiko-scheduler/
 │   │   │   ├── normalize.ts      # aplica fuso, duração padrão, cor final
 │   │   │   ├── segments.ts       # quebra de eventos de vários dias
 │   │   │   ├── overlap.ts        # colunas para eventos simultâneos (semana)
-│   │   │   └── sort.ts
+│   │   │   ├── sort.ts
+│   │   │   └── types.ts          # NormalizedEvent (interno)
 │   │   └── index.ts
 │   ├── i18n/
 │   │   ├── messages/
 │   │   │   ├── pt-BR.ts
 │   │   │   └── en-US.ts
 │   │   ├── format.ts             # wrappers de Intl.DateTimeFormat
+│   │   ├── locale.ts             # início da semana pelo locale
 │   │   └── index.ts              # resolve locale + messages
 │   ├── hooks/
 │   │   ├── useControllableState.ts
 │   │   ├── useContainerLayout.ts # ResizeObserver → "compact" | "regular"
+│   │   ├── useLatest.ts
+│   │   ├── useNow.ts             # "hoje" e linha de agora, atualizados a cada minuto
 │   │   └── useVisibleEvents.ts
 │   ├── context/
 │   │   └── ScheduleContext.tsx
@@ -107,6 +112,7 @@ oiko-scheduler/
 │   │   │   └── MoreEventsPopover/
 │   │   ├── DayPanel/             # eventos do dia selecionado (compact)
 │   │   └── EventForm/            # formulário embutido + modal/painel inferior
+│   │       └── formValues.ts     # conversão evento ↔ campos (pura, testada)
 │   ├── styles/
 │   │   ├── variables.css         # todas as CSS variables (--oiko-*)
 │   │   ├── calendar.css
@@ -189,6 +195,29 @@ O Church Services é JavaScript: funciona normalmente. Os `.d.ts` publicados dã
 
 Arrastar/redimensionar · recorrência (`seriesId`) · pesquisa/filtros · exportação .ics · impressão · feriados · múltiplas agendas.
 
-## 8. Próximo passo
+## 8. Decisões tomadas na implementação
 
-Etapa 1 do plano: criar o repositório (Vite + React + TS, ESLint, Prettier, Vitest) com esta estrutura e o `types/index.ts` já no lugar. Depois, a Etapa 2: `core/dates` e `core/events` com testes.
+Pontos que a especificação não fechava e foram decididos durante a construção. Todos podem ser revistos.
+
+| Tema                                        | Decisão                                                                                                                                                                                                                                                   |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Linhas do mês                               | "Semanas completas que contêm o mês": normalmente 5 ou 6, mas **4** quando o mês cabe exato (fev/2026 começando no domingo). Não há linhas de preenchimento.                                                                                              |
+| Semana: faixa "dia inteiro"                 | Recebe eventos `allDay` e eventos com horário de **24 h ou mais**. Um evento com horário mais curto que atravessa a meia-noite (vigília 22h–2h) fica na grade de horários, dividido nos dois dias.                                                        |
+| Mês: "+N mais"                              | Num dia que passa do limite, uma linha é reservada para o "+N mais". Uma barra de vários dias só aparece se couber em **todos** os seus dias; senão, entra no "+N" de cada um deles.                                                                      |
+| Quinzena                                    | Mostra todos os eventos de cada dia (sem limite).                                                                                                                                                                                                         |
+| Lista                                       | Mostra só os dias com eventos; sem nenhum, "Nenhum evento".                                                                                                                                                                                               |
+| Clique em um dia vazio                      | Chama `onDateClick` e `onSlotSelect` (dia inteiro). Com `editable`, abre a criação de evento de dia inteiro (ou `onEventCreateRequest`). No mês compacto, o clique só seleciona o dia; a criação fica no botão do painel.                                 |
+| Clique em evento                            | `onEventClick` sempre. Com a agenda `editable`, abre a edição; se o evento tiver `editable: false`, abre **somente leitura** (modo embutido) ou não faz nada (modo externo). `editable: true` no evento permite editá-lo mesmo com a agenda não editável. |
+| Botão "Adicionar evento"                    | Aparece com `editable` (no modo externo, só se houver `onEventCreateRequest`). Abre um evento de `defaultEventDuration` às `scrollTime` de hoje, se hoje estiver visível, ou da data de referência.                                                       |
+| Formulário: fim de dia inteiro              | O formulário mostra o **último dia** (inclusivo) e converte de volta para `end` exclusivo.                                                                                                                                                                |
+| Formulário: mudar o início                  | O término acompanha, preservando a duração.                                                                                                                                                                                                               |
+| Formulário: término igual ao início         | Para eventos com horário, é recusado ("O término deve ser depois do início"). Eventos de duração zero vindos da aplicação continuam válidos e são exibidos com altura mínima.                                                                             |
+| Eventos fora de `slotMinTime`–`slotMaxTime` | Não aparecem na grade semanal (continuam no mês, quinzena e lista).                                                                                                                                                                                       |
+| `id` numérico                               | Aceito (aplicações em JS às vezes usam números), embora o tipo seja `string`.                                                                                                                                                                             |
+| `reason` de `onInvalidEvent`                | Código estável: `invalid-id`, `invalid-title`, `invalid-start`, `invalid-end`, `missing-time`, `all-day-with-time`, `end-before-start`.                                                                                                                   |
+| Horário em locales de 24 h                  | Duas casas ("09:00"), como é o costume em pt-BR.                                                                                                                                                                                                          |
+| `hiddenDays` com os 7 dias                  | Ignorado (a grade ficaria vazia).                                                                                                                                                                                                                         |
+
+## 9. Estado
+
+Etapas 1 a 3 concluídas: estrutura, núcleo `core/` com testes, as quatro visualizações, layout compacto, formulário embutido e modo externo, demo com cenário "igreja" e testes e2e escritos (Playwright: desktop, tablet e celular).

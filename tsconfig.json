@@ -23,5 +23,5 @@
       "oiko-scheduler": ["./src/index.ts"]
     }
   },
-  "include": ["src", "examples", "vite.config.ts"]
+  "include": ["src", "examples", "e2e", "vite.config.ts", "playwright.config.ts"]
 }

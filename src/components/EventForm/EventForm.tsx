@@ -8,7 +8,6 @@ import {
   type ReactNode,
 } from "react";
 import { useSchedule } from "../../context/ScheduleContext";
-import { DEFAULT_EVENT_COLOR } from "../../core/events/normalize";
 import type { ScheduleEvent, ScheduleEventInput } from "../../types";
 import { eventToFormValues, formValuesToInput, shiftEnd, type FormValues } from "./formValues";
 
@@ -55,9 +54,10 @@ export function EventForm({ state, onCreate, onUpdate, onDelete, onClose }: Even
   // Foco inicial e devolução do foco ao fechar.
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
-    const first = dialogRef.current?.querySelector<HTMLElement>(
-      "input:not([disabled]), button:not([disabled])",
-    );
+    const dialog = dialogRef.current;
+    const first =
+      dialog?.querySelector<HTMLElement>("input:not([disabled])") ??
+      dialog?.querySelector<HTMLElement>(".oiko-form__footer button:not([disabled])");
     first?.focus();
     return () => {
       if (previous?.isConnected) previous.focus();
@@ -288,11 +288,6 @@ export function EventForm({ state, onCreate, onUpdate, onDelete, onClose }: Even
                   value={toHex(effectiveColor) ?? FALLBACK_COLOR}
                   onChange={(e) => update({ color: e.target.value })}
                   disabled={disabled}
-                />
-                <span
-                  className="oiko-form__swatch"
-                  style={{ background: effectiveColor || DEFAULT_EVENT_COLOR }}
-                  aria-hidden="true"
                 />
                 {values.color && !disabled && (
                   <button

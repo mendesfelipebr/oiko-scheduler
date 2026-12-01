@@ -66,24 +66,35 @@ export function formatDateRange(
   return formatter.formatRange(dateToUTCNoon(start), dateToUTCNoon(endInclusive));
 }
 
-function hourOptions(hourCycle: HourCycle): Intl.DateTimeFormatOptions {
-  if (hourCycle === "12h") return { hour12: true };
-  if (hourCycle === "24h") return { hourCycle: "h23" };
-  return {};
+const uses24h = new Map<string, boolean>();
+
+/** O locale usa relógio de 24 horas? (pt-BR, de-DE: sim; en-US: não) */
+function localeUses24h(locale: string): boolean {
+  let value = uses24h.get(locale);
+  if (value === undefined) {
+    const cycle = getFormatter(locale, { hour: "numeric" }).resolvedOptions().hourCycle;
+    value = cycle === "h23" || cycle === "h24";
+    uses24h.set(locale, value);
+  }
+  return value;
 }
 
-/** Horário de um instante no fuso da agenda, ex.: "19:00" ou "7:00 PM". */
+/**
+ * Horário de um instante no fuso da agenda.
+ * 24 h → "09:00", "19:00" (duas casas, como é o costume); 12 h → "9:00 AM".
+ */
 export function formatTime(
   instant: number,
   locale: string,
   timeZone: string,
   hourCycle: HourCycle = "auto",
 ): string {
+  const is24h = hourCycle === "auto" ? localeUses24h(locale) : hourCycle === "24h";
   return getFormatter(locale, {
-    hour: "numeric",
+    hour: is24h ? "2-digit" : "numeric",
     minute: "2-digit",
     timeZone,
-    ...hourOptions(hourCycle),
+    ...(is24h ? { hourCycle: "h23" } : { hour12: true }),
   }).format(instant);
 }
 

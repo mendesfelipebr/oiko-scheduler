@@ -1,0 +1,35 @@
+.oiko-scheduler {
+  box-sizing: border-box;
+  container-type: inline-size;
+  container-name: oiko-scheduler;
+  font-family: var(--oiko-font-family);
+  font-size: var(--oiko-font-size-sm);
+  color: var(--oiko-color-text);
+  background: var(--oiko-color-bg);
+  border: 1px solid var(--oiko-color-border);
+  border-radius: var(--oiko-radius-lg);
+}
+
+.oiko-scheduler *,
+.oiko-scheduler *::before,
+.oiko-scheduler *::after {
+  box-sizing: inherit;
+}
+
+.oiko-scheduler :focus-visible {
+  outline: 2px solid var(--oiko-color-focus);
+  outline-offset: 2px;
+}
+
+/* Etapa 1 — remover quando as visualizações existirem */
+.oiko-scheduler__placeholder {
+  display: flex;
+  gap: var(--oiko-space-3);
+  align-items: center;
+  padding: var(--oiko-space-4);
+  color: var(--oiko-color-text-muted);
+}
+
+.oiko-scheduler__placeholder strong {
+  color: var(--oiko-color-primary);
+}

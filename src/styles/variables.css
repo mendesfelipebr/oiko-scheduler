@@ -1,0 +1,96 @@
+/*
+ * Variáveis de tema do oiko-scheduler.
+ * Para personalizar, sobrescreva em qualquer seletor que contenha o calendário:
+ *
+ *   .minha-agenda { --oiko-color-primary: #7c3aed; }
+ */
+
+.oiko-scheduler {
+  /* Cores */
+  --oiko-color-primary: #2563eb;
+  --oiko-color-on-primary: #ffffff;
+  --oiko-color-bg: #ffffff;
+  --oiko-color-surface: #f8fafc;
+  --oiko-color-surface-muted: #f1f5f9;
+  --oiko-color-border: #e2e8f0;
+  --oiko-color-text: #0f172a;
+  --oiko-color-text-muted: #64748b;
+  --oiko-color-today-bg: #eff6ff;
+  --oiko-color-selected-bg: #dbeafe;
+  --oiko-color-weekend-bg: #f8fafc;
+  --oiko-color-event-default: #64748b;
+  --oiko-color-focus: #2563eb;
+  --oiko-color-danger: #dc2626;
+
+  /* Tipografia */
+  --oiko-font-family: inherit;
+  --oiko-font-size-xs: 0.75rem;
+  --oiko-font-size-sm: 0.875rem;
+  --oiko-font-size-md: 1rem;
+  --oiko-font-size-lg: 1.25rem;
+  --oiko-font-weight-medium: 500;
+  --oiko-font-weight-bold: 600;
+
+  /* Espaçamento e forma */
+  --oiko-space-1: 0.25rem;
+  --oiko-space-2: 0.5rem;
+  --oiko-space-3: 0.75rem;
+  --oiko-space-4: 1rem;
+  --oiko-radius-sm: 4px;
+  --oiko-radius-md: 8px;
+  --oiko-radius-lg: 12px;
+  --oiko-shadow-popover: 0 8px 24px rgb(15 23 42 / 0.12);
+
+  /* Grade */
+  --oiko-slot-height: 2.5rem;
+  --oiko-time-gutter-width: 3.5rem;
+  --oiko-day-cell-min-height: 6rem;
+  --oiko-event-dot-size: 6px;
+
+  /* Movimento */
+  --oiko-transition: 150ms ease;
+}
+
+.oiko-scheduler[data-theme="dark"] {
+  --oiko-color-primary: #60a5fa;
+  --oiko-color-on-primary: #0b1220;
+  --oiko-color-bg: #0b1220;
+  --oiko-color-surface: #111a2e;
+  --oiko-color-surface-muted: #16213a;
+  --oiko-color-border: #24314d;
+  --oiko-color-text: #e2e8f0;
+  --oiko-color-text-muted: #94a3b8;
+  --oiko-color-today-bg: #13254a;
+  --oiko-color-selected-bg: #1e3a6e;
+  --oiko-color-weekend-bg: #0e1627;
+  --oiko-color-event-default: #94a3b8;
+  --oiko-color-focus: #60a5fa;
+  --oiko-color-danger: #f87171;
+  --oiko-shadow-popover: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  .oiko-scheduler[data-theme="auto"] {
+    --oiko-color-primary: #60a5fa;
+    --oiko-color-on-primary: #0b1220;
+    --oiko-color-bg: #0b1220;
+    --oiko-color-surface: #111a2e;
+    --oiko-color-surface-muted: #16213a;
+    --oiko-color-border: #24314d;
+    --oiko-color-text: #e2e8f0;
+    --oiko-color-text-muted: #94a3b8;
+    --oiko-color-today-bg: #13254a;
+    --oiko-color-selected-bg: #1e3a6e;
+    --oiko-color-weekend-bg: #0e1627;
+    --oiko-color-event-default: #94a3b8;
+    --oiko-color-focus: #60a5fa;
+    --oiko-color-danger: #f87171;
+    --oiko-shadow-popover: 0 8px 24px rgb(0 0 0 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oiko-scheduler {
+    --oiko-transition: 0ms;
+  }
+}

@@ -1,0 +1,39 @@
+:root {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+}
+
+.demo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.demo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+
+.demo__controls h1 {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.demo__controls label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}

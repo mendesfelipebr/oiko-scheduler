@@ -1,0 +1,14 @@
+/*
+ * Responsividade baseada na largura do CONTAINER, não da janela:
+ * o calendário pode estar ao lado de um menu lateral.
+ * O layout "compact" também é exposto em JS (useContainerLayout) para
+ * mudanças de estrutura que o CSS sozinho não resolve.
+ */
+
+@container oiko-scheduler (max-width: 640px) {
+  .oiko-scheduler__placeholder {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--oiko-space-1);
+  }
+}
